@@ -92,7 +92,7 @@ hamburger?.addEventListener('click', () => {
 document.getElementById('mmenu-close')?.addEventListener('click', closeDrawer);
 mobileOverlay?.addEventListener('click', closeDrawer);
 
-document.querySelectorAll('.mmenu-links a').forEach(link => {
+document.querySelectorAll('.mmenu-links a, .mmenu-cta').forEach(link => {
   link.addEventListener('click', closeDrawer);
 });
 
@@ -402,6 +402,7 @@ class HeroPhone {
     this.timers    = [];
     this.nextTimer = null; // tracked separately so switchSector can cancel it
     this.durations = [8500, 9000, 15500, 7000]; // ms each screen stays visible
+    this.speed     = 0.75; // <1 = faster demo; scales every step and screen duration
 
     if (!this.screens.length) return;
     this.buildControls();
@@ -477,7 +478,7 @@ class HeroPhone {
 
   schedule() {
     if (this.paused || !this.demoVisible) return;
-    this.nextTimer = setTimeout(() => this.current === 0 ? this.openBookingFlow() : this.goTo((this.current+1) % this.screens.length),this.durations[this.current]);
+    this.nextTimer = setTimeout(() => this.current === 0 ? this.openBookingFlow() : this.goTo((this.current+1) % this.screens.length),this.durations[this.current] * this.speed);
   }
 
   openBookingFlow() {
@@ -579,7 +580,7 @@ class HeroPhone {
   }
 
   after(ms, fn) {
-    const t = setTimeout(fn, ms);
+    const t = setTimeout(fn, ms * this.speed);
     this.timers.push(t);
     return t;
   }

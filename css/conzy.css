@@ -165,7 +165,8 @@ footer .logo { font-family:'Manrope',sans-serif;text-transform:none;letter-spaci
 .mobile-logo .logo-mark { width:22px;height:22px;border-width:5px; }
 .mobile-lang-trigger { color:var(--dark); }
 #mobile-menu { background:var(--dark); }
-.mmenu-logo { color:var(--white);font-size:34px; }
+.mmenu-logo { color:var(--white);font-size:30px;gap:8px; }
+.mmenu-logo .logo-mark { width:22px;height:22px;border-width:5px;flex-shrink:0; }
 @media (max-width:480px) {
  .hero-actions { flex-direction:row;align-items:center;gap:16px; }
  .hero-actions .btn { justify-content:center; }
