@@ -838,3 +838,12 @@ h1 { text-align:center; }
  .hero-visual .sector-tabs-row { column-gap:clamp(8px,3.4cqi,20px); }
  .hero-visual .sector-tab { font-size:clamp(8px,3.4cqi,12px); }
 }
+
+/* Contact form: country code beside the phone number. */
+.fphone { display:flex;gap:8px; }
+.fphone .finp { min-width:0; }
+.fphone .fcode { position:relative;flex:0 0 104px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 24px 0 12px;background:var(--bg2);border:1px solid var(--border-l);border-radius:var(--r);color:var(--text);font-size:16px;transition:border-color .2s,background .2s; }
+.fphone .fcode::after { content:'';position:absolute;right:11px;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.6;pointer-events:none; }
+.fphone .fcode:focus-within { border-color:var(--orange);background:#fff; }
+.fcode-show { white-space:nowrap;pointer-events:none; }
+.fcode-sel { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px; }

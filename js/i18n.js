@@ -204,7 +204,7 @@ const LANGS = {
     'plan-2-yearly'   : '$950/yıl · $238 tasarruf',
     'plan-3-yearly'   : '$1.910/yıl · $478 tasarruf',
     'plan-cta'        : 'Demo İste',
-    'price-note'      : '7 günlük ücretsiz deneme &nbsp;·&nbsp; Kredi kartı gerekmez &nbsp;·&nbsp; İstediğin zaman iptal',
+    'price-note'      : '14 günlük ücretsiz deneme &nbsp;·&nbsp; Kredi kartı gerekmez &nbsp;·&nbsp; İstediğin zaman iptal',
     'contact-tag'     : 'İletişim',
     'contact-h2'      : 'Demo isteyin,<br><em>sistemi</em> görün',
     'contact-p'       : '15 dakikalık canlı demoda kendi işletmenize özel kurulu sistemi görün. Hiçbir ücret veya taahhüt olmadan.',
@@ -215,16 +215,12 @@ const LANGS = {
     'reply-val'       : 'İş günleri 2 saat içinde',
     'reply-sub'       : 'Hafta sonu formlar Pazartesi yanıtlanır',
     'form-name-lbl'   : 'Ad Soyad *',
-    'form-name-ph'    : 'Ahmet Yılmaz',
-    'form-phone-lbl'  : 'WhatsApp Numarası *',
-    'form-phone-ph'   : '+90 532 000 00 00',
+    'form-phone-lbl'  : 'Telefon Numarası *',
+    'form-code-aria'  : 'Ülke kodu',
     'form-email-lbl'  : 'E-posta',
-    'form-email-ph'   : 'ahmet@sirket.com',
     'form-sector-lbl' : 'İşletme Türü *',
-    'form-sector-ph'  : 'Seçiniz...',
     'form-sector-opts': ['Özel Klinik / Hastane','Güzellik & Estetik Merkezi','Saç Ekimi Kliniği','Otomotiv Servisi','Gayrimenkul Ofisi','Hukuk Bürosu / Danışmanlık','Eğitim Kurumu','E-Ticaret / Butik','Diğer'],
     'form-msg-lbl'    : 'Mesajınız',
-    'form-msg-ph'     : 'İşletmeniz ve ihtiyaçlarınız hakkında kısaca bilgi verin...',
     'form-submit'     : 'Contact Us! Get Your Free Demo →',
     'success-h'       : 'Mesajınız alındı!',
     'success-p'       : '2 iş saati içinde WhatsApp veya e-posta ile geri dönüyoruz.',
@@ -475,7 +471,7 @@ const LANGS = {
     'plan-2-yearly'   : '$950/yr · save $238',
     'plan-3-yearly'   : '$1,910/yr · save $478',
     'plan-cta'        : 'Get Demo',
-    'price-note'      : 'Seven day free trial &nbsp;·&nbsp; No credit card required &nbsp;·&nbsp; Cancel anytime',
+    'price-note'      : '14-day free trial &nbsp;·&nbsp; No credit card required &nbsp;·&nbsp; Cancel anytime',
     'contact-tag'     : 'Contact',
     'contact-h2'      : 'Request a demo,<br><em>see the system</em>',
     'contact-p'       : 'See the system set up specifically for your business in a 15 minute live demo. No cost or commitment.',
@@ -486,16 +482,12 @@ const LANGS = {
     'reply-val'       : 'Within 2 hours on business days',
     'reply-sub'       : 'Weekend forms are answered on Monday',
     'form-name-lbl'   : 'Full Name *',
-    'form-name-ph'    : 'John Doe',
-    'form-phone-lbl'  : 'WhatsApp Number *',
-    'form-phone-ph'   : '+1 555 000 0000',
+    'form-phone-lbl'  : 'Phone Number *',
+    'form-code-aria'  : 'Country code',
     'form-email-lbl'  : 'Email',
-    'form-email-ph'   : 'john@company.com',
     'form-sector-lbl' : 'Business Type *',
-    'form-sector-ph'  : 'Select...',
     'form-sector-opts': ['Private Clinic / Hospital','Beauty & Aesthetics Center','Hair Transplant Clinic','Auto Service','Real Estate Office','Law Firm / Consulting','Educational Institution','Ecommerce / Boutique','Other'],
     'form-msg-lbl'    : 'Your Message',
-    'form-msg-ph'     : 'Tell us briefly about your business and needs...',
     'form-submit'     : 'Contact Us! Get Your Free Demo →',
     'success-h'       : 'Message received!',
     'success-p'       : 'We\'ll get back to you within 2 business hours via WhatsApp or email.',
@@ -598,7 +590,6 @@ function applyLang(lang) {
   /* select options */
   const sel = document.querySelector('[name="sector"]');
   if (sel) {
-    sel.options[0].text = t('form-sector-ph');
     const opts = t('form-sector-opts');
     if (Array.isArray(opts)) {
       opts.forEach((o, i) => { if (sel.options[i + 1]) sel.options[i + 1].text = o; });

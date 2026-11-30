@@ -844,7 +844,7 @@ window.handleSubmit = async function(e) {
   w3fd.append('subject',    `Yeni Demo Talebi — ${fd.get('name')}`);
   w3fd.append('from_name',  'Conzy Website');
   w3fd.append('name',       fd.get('name')    || '');
-  w3fd.append('phone',      fd.get('phone')   || '');
+  w3fd.append('phone',      `${fd.get('phone_code') || ''} ${fd.get('phone') || ''}`.trim());
   w3fd.append('email',      fd.get('email')   || '');
   w3fd.append('sector',     fd.get('sector')  || '');
   w3fd.append('message',    fd.get('message') || '');
@@ -915,6 +915,45 @@ async function initGeoPrice() {
   } catch (_) { /* konum alınamazsa USD kalır */ }
 }
 
+/* ─── PHONE COUNTRY CODE ─────────────────────────────────── */
+const DIAL_CODES = 'TR90 DE49 GB44 US1 NL31 FR33 AZ994 AE971 SA966 QA974 KW965 IQ964 IR98 RU7 UA380 GE995 BG359 GR30 CY357 AT43 BE32 CH41 IT39 ES34 PT351 SE46 NO47 DK45 FI358 PL48 CZ420 HU36 RO40 RS381 BA387 MK389 AL355 XK383 HR385 SI386 IE353 LU352 EG20 LY218 TN216 DZ213 MA212 JO962 LB961 SY963 IL972 PS970 BH973 OM968 YE967 KZ7 UZ998 TM993 KG996 TJ992 PK92 IN91 AF93 CN86 JP81 KR82 ID62 MY60 SG65 TH66 PH63 VN84 AU61 NZ64 CA1 MX52 BR55 AR54 CL56 CO57 PE51 ZA27 NG234 KE254 ET251 SD249 SO252 MD373 BY375 LT370 LV371 EE372 IS354 MT356 MC377'
+  .split(' ').map(x => ({ iso: x.slice(0, 2), code: '+' + x.slice(2) }));
+
+function flagOf(iso) {
+  return String.fromCodePoint(...[...iso].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+
+function initPhoneCodes() {
+  const wrap = document.querySelector('.fcode');
+  const sel  = wrap?.querySelector('.fcode-sel');
+  const show = wrap?.querySelector('.fcode-show');
+  if (!sel || !show) return;
+
+  const lang  = window.currentLang === 'en' ? 'en' : 'tr';
+  let names;
+  try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch (_) { names = null; }
+  const nameOf = iso => (names && names.of(iso)) || iso;
+
+  const [first, ...rest] = DIAL_CODES;
+  rest.sort((a, b) => nameOf(a.iso).localeCompare(nameOf(b.iso), lang));
+  sel.innerHTML = '';
+  [first, ...rest].forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.code;
+    o.dataset.iso = c.iso;
+    o.textContent = `${flagOf(c.iso)} ${nameOf(c.iso)} (${c.code})`;
+    sel.appendChild(o);
+  });
+  sel.value = '+90';
+
+  const update = () => {
+    const o = sel.selectedOptions[0];
+    show.textContent = o ? `${flagOf(o.dataset.iso)} ${o.value}` : '';
+  };
+  sel.addEventListener('change', update);
+  update();
+}
+
 /* ─── PRICE TOGGLE ───────────────────────────────────────── */
 function initPriceToggle() {
   const togMonthly = document.getElementById('tog-monthly');
@@ -944,5 +983,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initHeroScroll();
   initPriceToggle();
+  initPhoneCodes();
   initGeoPrice();
 });
