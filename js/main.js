@@ -872,32 +872,32 @@ function initSmoothScroll() {
 function initHeroScroll() { /* The Conzy hero stays stable while scrolling. */ }
 
 /* ─── GEO PRICING ────────────────────────────────────────── */
-const geoState = { isTurkey: false, rate: null };
+/* Turkish visitors see fixed lira prices (no live FX conversion).
+   Yearly = 10 months' price (2 months free). */
+const geoState = { isTurkey: false };
 
-const USD_MONTHLY  = [19,  49,  129];
-const USD_YEARLY   = [15,  39,   99];
-const USD_YR_TOTAL = [149, 389, 990];
-const USD_YR_SAVE  = [79,  199, 558];
+const TRY_MONTHLY = [1240, 2910, 6660];
+const TRY_YEARLY  = TRY_MONTHLY.map(m => Math.ceil(m * 10 / 12 / 10) * 10);
+const TRY_YR_TOTAL = TRY_MONTHLY.map(m => m * 10);
+const TRY_YR_SAVE  = TRY_MONTHLY.map(m => m * 2);
 
-function fmtTL(usd) {
-  const raw  = usd * geoState.rate;
-  const step = raw >= 1000 ? 100 : 10;
-  return '₺' + (Math.ceil(raw / step) * step).toLocaleString('tr-TR');
+function fmtTL(amount) {
+  return '₺' + amount.toLocaleString('tr-TR');
 }
 
 function applyGeoPrice() {
-  if (!geoState.isTurkey || !geoState.rate) return;
+  if (!geoState.isTurkey) return;
 
   const isYearly = document.getElementById('tog-yearly')?.classList.contains('active');
 
   document.querySelectorAll('.js-price').forEach((el, i) => {
-    el.dataset.monthly = fmtTL(USD_MONTHLY[i]);
-    el.dataset.yearly  = fmtTL(USD_YEARLY[i]);
+    el.dataset.monthly = fmtTL(TRY_MONTHLY[i]);
+    el.dataset.yearly  = fmtTL(TRY_YEARLY[i]);
     el.textContent = isYearly ? el.dataset.yearly : el.dataset.monthly;
   });
 
   document.querySelectorAll('.js-yearly-note').forEach((el, i) => {
-    el.textContent = fmtTL(USD_YR_TOTAL[i]) + '/yıl · ' + fmtTL(USD_YR_SAVE[i]) + ' tasarruf';
+    el.textContent = fmtTL(TRY_YR_TOTAL[i]) + '/yıl · ' + fmtTL(TRY_YR_SAVE[i]) + ' tasarruf';
   });
 
   document.querySelectorAll('[data-i18n="plan-per"]').forEach(el => {
@@ -907,14 +907,11 @@ function applyGeoPrice() {
 
 async function initGeoPrice() {
   try {
-    const geo  = await fetch('https://ipapi.co/json/').then(r => r.json());
+    const geo = await fetch('https://ipapi.co/json/').then(r => r.json());
     if (geo.country_code !== 'TR') return;
-
-    const data = await fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json());
     geoState.isTurkey = true;
-    geoState.rate     = data.rates.TRY;
     applyGeoPrice();
-  } catch (_) { /* kur çekilemezse USD kalır */ }
+  } catch (_) { /* konum alınamazsa USD kalır */ }
 }
 
 /* ─── PRICE TOGGLE ───────────────────────────────────────── */
