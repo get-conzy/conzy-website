@@ -936,7 +936,7 @@ function initPhoneCodes() {
 
   const [first, ...rest] = DIAL_CODES;
   rest.sort((a, b) => nameOf(a.iso).localeCompare(nameOf(b.iso), lang));
-  sel.innerHTML = '';
+  sel.innerHTML = '<option value="" disabled selected hidden></option>';
   [first, ...rest].forEach(c => {
     const o = document.createElement('option');
     o.value = c.code;
@@ -944,11 +944,11 @@ function initPhoneCodes() {
     o.textContent = `${flagOf(c.iso)} ${nameOf(c.iso)} (${c.code})`;
     sel.appendChild(o);
   });
-  sel.value = '+90';
+  sel.value = '';
 
   const update = () => {
     const o = sel.selectedOptions[0];
-    show.textContent = o ? `${flagOf(o.dataset.iso)} ${o.value}` : '';
+    show.textContent = o && o.value ? `${flagOf(o.dataset.iso)} ${o.value}` : '';
   };
   sel.addEventListener('change', update);
   update();
